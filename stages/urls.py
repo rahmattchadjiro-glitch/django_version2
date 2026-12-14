@@ -14,7 +14,7 @@ urlpatterns = [
     path("offre/<int:pk>/", offre.detail_offre, name="detail_offre"),
     # candidature d'un etudiant
     path(
-        "candidatures/<int:offre_id>/<int:etudiant_id>",
+        "candidatures/<int:offre_id>",
         candidature.candidature,
         name="candidature",
     ),
@@ -29,6 +29,8 @@ urlpatterns = [
         candidature.traiter_candidature,
         name="traiter_candidature",
     ),
+    
+    
     path("stages/", stage.liste_stages, name="liste_stages"),
     path("stage/<int:pk>/", stage.detail_stage, name="detail_stage"),
     path("entreprises/", entreprise.liste_entreprises, name="liste_entreprises"),

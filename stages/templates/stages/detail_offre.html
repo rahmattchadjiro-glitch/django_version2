@@ -36,16 +36,23 @@
           <div class="carte-offre" style="display: flex;justify-content: space-between; align-items: baseline;">
             <div>{{ candidature }}</div>
 
-            {% if candidature.statut != 'en_akjkjttente' %}
+            {% if candidature.statut == 'en_attente' %}
               <div>
                 <form action="{% url 'stages:traiter_candidature' candidature.pk %}" method="post">
                   {% csrf_token %}
                   {{ form }}
-                  <button type="submit">Accepter</button>
+                  <button name="statut" value="accepte" type="submit">Accepter</button>
                 </form>
+
+                {% comment %} <form action="{% url 'stages:traiter_candidature' candidature.pk %}" method="post">
+                  {% csrf_token %}
+                  {{ form }}
+                  <button name="statut" value="en_attente" type="submit">attente</button>
+                </form> {% endcomment %}
+
                 <form action="{% url 'stages:traiter_candidature' candidature.pk %}" method="post">
                   {% csrf_token %}
-                  <button type="submit">Refuseé</button>
+                  <button name="statut" type="submit">Rejeter</button>
                 </form>
               </div>
             {% endif %}

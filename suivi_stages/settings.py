@@ -37,8 +37,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_extensions',
     'stages',
 ]
+
+LOGIN_REDIRECT_URL = "stages:liste_offres"
+LOGOUT_REDIRECT_URL = "stages:liste_offres"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

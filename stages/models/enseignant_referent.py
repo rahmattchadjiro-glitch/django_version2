@@ -1,9 +1,12 @@
 from django.db import models
 from .personne import Personne
+from django.conf import settings
 
 
 class EnseignantReferent(Personne):
-
+    user = models.OneToOneField(
+            settings.AUTH_USER_MODEL,on_delete=models.PROTECT,null=False
+        )
     class Meta(Personne.Meta):
         verbose_name = "EnseignantReferent"
         verbose_name_plural = "EnseignantsReferent"
